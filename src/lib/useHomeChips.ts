@@ -99,6 +99,12 @@ export function useHomeChips(enabled: boolean) {
     try {
       const result = await getHomeChipFeed(key, refresh);
       if (request !== requestRef.current) return;
+      if (!result.failed && result.cards.length === 0 && result.mixes.length === 0 && key !== ALL_CHIP) {
+        setChips((prev) => ({
+          ...prev,
+          empty: Array.from(new Set([...prev.empty, key])),
+        }));
+      }
       setFeed(
         result.failed
           ? { status: "failed", error: result.error ?? null }
