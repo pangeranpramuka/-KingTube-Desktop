@@ -1,7 +1,7 @@
 <div align="center">
   <h1>👑 KingTube Desktop</h1>
 
-  **A privacy-respecting YouTube and YouTube Music client for Windows, macOS, and Linux with a native local recommendation engine.**
+  **A privacy-respecting YouTube and YouTube Music client for Windows with a native local recommendation engine.**
 
   KingTube Desktop is built with Rust, Tauri 2, React 19, and TypeScript by **Pangeran Pramuka Dev**.
 
@@ -11,7 +11,7 @@
   </p>
 
   <p>
-    <img alt="Desktop: Windows · macOS · Linux" src="https://img.shields.io/badge/Desktop-Windows%20%7C%20macOS%20%7C%20Linux-red?style=flat-square" height="28">
+    <img alt="Desktop: Windows 10 / 11" src="https://img.shields.io/badge/Desktop-Windows%2010%20%2F%2011-blue?style=flat-square" height="28">
     <img alt="Built with Rust · Tauri 2" src="https://img.shields.io/badge/Built%20with-Rust%20%7C%20Tauri%202-orange?style=flat-square" height="28">
     <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" height="28"></a>
   </p>
@@ -30,6 +30,12 @@
 - **Channel Pages:** Full channel pages with videos, Shorts, playlists, community posts, comments, live chat support, and "Putar Semua" (Play All) buttons.
 - **Built-in Integrations:** SponsorBlock, DeArrow, Return YouTube Dislike, and Discord Rich Presence integrations.
 - **Google Play Store & Developer Branding:** Integrated developer links and ad banners linking directly to Pangeran Pramuka Dev's Android apps.
+
+---
+
+## Supported Platform
+
+- **Windows 10 / Windows 11 (x64 & ARM64):** Native `.exe` installer.
 
 ---
 
