@@ -33,6 +33,28 @@
 
 ---
 
+## 📦 Cara Install di Windows (Windows Installation Guide)
+
+### 🇮🇩 VERSI INDONESIA
+1. Download file `KingTube_0.1.0-beta4_x64-setup.exe` dari [GitHub Releases](https://github.com/pangeranpramuka/-KingTube-Desktop/releases).
+2. Double-click file `.exe` tersebut untuk meng-install.
+3. ⏩ **Cara Melewati Peringatan Keamanan Windows SmartScreen (Cuma 2 Klik):**
+   * Saat jendela peringatan biru Windows SmartScreen muncul (*"Windows protected your PC"* / *"Unknown Publisher"*):
+     1. Klik tulisan **"More info"** (*Informasi selengkapnya*).
+     2. Klik tombol **"Run anyway"** (*Tetap jalankan*).
+   * Aplikasi KingTube Desktop akan langsung ter-install dan berjalan 100% lancar dan aman!
+
+### 🇬🇧 ENGLISH VERSION
+1. Download `KingTube_0.1.0-beta4_x64-setup.exe` from [GitHub Releases](https://github.com/pangeranpramuka/-KingTube-Desktop/releases).
+2. Double-click the `.exe` file to install.
+3. ⏩ **Bypassing Windows SmartScreen Warning (2 Easy Clicks):**
+   * When the Windows SmartScreen blue popup appears (*"Windows protected your PC"*):
+     1. Click **"More info"**.
+     2. Click **"Run anyway"**.
+   * KingTube Desktop will install and run smoothly and 100% safely!
+
+---
+
 ## Supported Platform
 
 - **Windows 10 / Windows 11 (x64 & ARM64):** Native `.exe` installer.
