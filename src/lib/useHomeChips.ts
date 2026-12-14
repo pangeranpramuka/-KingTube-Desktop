@@ -10,6 +10,8 @@ import {
 } from "./api/homeFeed";
 import { normalizeBackendError } from "./api/errors";
 import { getString, type StringKey } from "./i18n/index";
+import { SETTINGS } from "./settings/schema";
+import { usePreference } from "./usePreference";
 import type { VideoSummary } from "../types/video";
 
 export const ALL_CHIP = "all";
@@ -87,6 +89,8 @@ export function useHomeChips(enabled: boolean) {
   const [chips, setChips] = useState<HomeChips>(NO_HOME_CHIPS);
   const [selected, setSelected] = useState(rememberedChip);
   const [feed, setFeed] = useState<ChipFeedState | null>(null);
+  const [trendingRegion] = usePreference(SETTINGS.TRENDING_REGION, "ID");
+  const [contentLanguage] = usePreference(SETTINGS.CONTENT_LANGUAGE, "");
   const requestRef = useRef(0);
 
   const load = useCallback(async (key: string, refresh: boolean) => {
@@ -132,7 +136,7 @@ export function useHomeChips(enabled: boolean) {
     return () => {
       disposed = true;
     };
-  }, [enabled, load]);
+  }, [enabled, load, trendingRegion, contentLanguage]);
 
   const select = useCallback(
     (key: string) => {

@@ -10,14 +10,19 @@ import {
   type HomeSnapshot,
 } from "./api/homeFeed";
 import { acceptAppend, acceptSnapshot, acceptStatus } from "./homeFeedUpdates";
+import { SETTINGS } from "./settings/schema";
+import { usePreference } from "./usePreference";
 
 /**
  * Home's feed as the backend builds it: opened on mount, kept current by its events, paged as the
  * last visible card nears the end. Snapshots of an older load never replace a newer one.
+ * Automatically refreshes when trending region or content language settings change.
  */
 export function useHomeFeed(enabled: boolean) {
   const [snapshot, setSnapshot] = useState<HomeSnapshot>({ ...EMPTY_HOME_SNAPSHOT, loading: enabled });
   const [failed, setFailed] = useState(false);
+  const [trendingRegion] = usePreference(SETTINGS.TRENDING_REGION, "ID");
+  const [contentLanguage] = usePreference(SETTINGS.CONTENT_LANGUAGE, "");
   const lastViewportRef = useRef(-1);
 
   // Each change is worked out against the snapshot as it stands now, not as it was last
@@ -65,7 +70,7 @@ export function useHomeFeed(enabled: boolean) {
           return;
         }
         unlisten = stop;
-        const opened = await openHomeFeed();
+        const opened = await refreshHomeFeed();
         if (disposed) return;
         accept(opened);
         await setHomeFeedVisible(true);
@@ -79,7 +84,7 @@ export function useHomeFeed(enabled: boolean) {
       unlisten?.();
       void setHomeFeedVisible(false).catch(() => undefined);
     };
-  }, [enabled, accept, commit]);
+  }, [enabled, accept, commit, trendingRegion, contentLanguage]);
 
   const refresh = useCallback(async () => {
     setFailed(false);
