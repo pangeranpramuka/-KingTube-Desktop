@@ -4,8 +4,9 @@ import { openExternal } from '../../lib/openExternal';
 
 export const PLAYSTORE_DEV_URL = "https://play.google.com/store/apps/dev?id=6854515995682979468";
 
-export const PlayStoreBanner: React.FC<{ variant?: 'sidebar' | 'home' | 'compact' }> = ({ variant = 'sidebar' }) => {
-  const handleClick = () => {
+export function PlayStoreBanner({ variant = 'sidebar' }: { variant?: 'sidebar' | 'home' | 'compact' }) {
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     void openExternal(PLAYSTORE_DEV_URL);
   };
 
@@ -64,6 +65,6 @@ export const PlayStoreBanner: React.FC<{ variant?: 'sidebar' | 'home' | 'compact
       </div>
     </div>
   );
-};
+}
 
 export default PlayStoreBanner;

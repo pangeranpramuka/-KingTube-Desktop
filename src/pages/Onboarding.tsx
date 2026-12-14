@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { completeOnboarding } from "../lib/api/recommendation";
 import { Logo } from "../components/common/Logo";
@@ -16,8 +16,8 @@ import { useSubscriptionStore } from "../store/useSubscriptionStore";
 export const Onboarding: React.FC = () => {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
-  // Fixed at the start: subscribing during setup must not take the Import step away.
-  const [steps] = useState(() => onboardingSteps(useSubscriptionStore.getState().subscriptions.length > 0));
+  const subscriptionsCount = useSubscriptionStore((state) => state.subscriptions.length);
+  const steps = useMemo(() => onboardingSteps(subscriptionsCount > 0), [subscriptionsCount]);
   const step = steps[currentStep] ?? "channels";
   const lastStep = steps.length - 1;
   const importIndex = steps.indexOf("import");
@@ -31,6 +31,7 @@ export const Onboarding: React.FC = () => {
   useEffect(() => {
     void loadProfiles();
   }, [loadProfiles]);
+
   const canAdvance = true;
 
   const handleNext = async () => {
