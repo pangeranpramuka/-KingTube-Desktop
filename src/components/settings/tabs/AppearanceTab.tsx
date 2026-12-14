@@ -26,7 +26,6 @@ import { IS_LINUX_RUNTIME, IS_MACOS_RUNTIME } from "../../../lib/platform";
 import { useWindowButtonsPlace } from "../../../lib/windowButtons";
 import { INTERFACE_ZOOMS, readInterfaceZoom, setInterfaceZoom } from "../../../lib/interfaceZoom";
 import { setSettingValue, useAppSettingsStore } from "../../../store/useAppSettingsStore";
-import { AppIconSection } from "../AppIconSection";
 import { GraphicsCompatibilitySection } from "../GraphicsCompatibilitySection";
 import { MAX_FONT_MB, fontImportMessage, importCustomFont } from "../../../lib/appFont";
 import { useUiStore } from "../../../store/useUiStore";
