@@ -1,26 +1,32 @@
-FLOW DESKTOP CHANGE LOG
+KINGTUBE DESKTOP CHANGE LOG
 VERSION: 0.1.0
-DATE: 2026-07-16
-STATUS: PRE-RELEASE
+DATE: 2026-12-14
+STATUS: OFFICIAL RELEASE
 
 ABOUT
-Flow Desktop is a privacy-first YouTube and YouTube Music client - no account, no ads, no analytics, no telemetry. It is the desktop companion to Flow for Android.
+KingTube Desktop adalah aplikasi klien YouTube dan YouTube Music mandiri, bebas iklan, tanpa pelacak, dan mengutamakan privasi. Dibuat dan dikembangkan oleh Pangeran Pramuka Dev.
 
-WHAT IT DOES
-- Watch YouTube videos and Shorts with native playback (no embedded web player)
-- Browse a full YouTube Music experience: home, explore, charts, artists, albums and lyrics
-- Download videos and music for offline use with a built-in muxer (no ffmpeg required)
-- Skip sponsors and intros automatically via SponsorBlock, DeArrow and Return YouTube Dislike
-- Get on-device recommendations from two local engines: FlowNeuro (video) and MusicBrain (music)
-- Sync your library, likes and history with Flow for Android over your local network (peer-to-peer, no cloud)
-- Follow channels, receive new-upload notifications, and manage playlists and watch history
-- Update automatically through the built-in, signature-verified updater
+PEMBAHARUAN TERBARU (14 DESEMBER 2026)
+- Integrasi Banner Promosi Resmi Google Play Store Pangeran Pramuka Dev.
+- Tombol "Putar Semua" (Play All) di seluruh halaman Channel dan koleksi YouTube Music.
+- Logo Vektor Mahkota Emas & Huruf K KingTube resmi di seluruh sudut aplikasi.
+- Redesign Tampilan UI baru yang modern, cepat, bersih, dan elegan.
+- Dukungan installer Windows .exe rilis resmi.
+- Dukungan halaman donasi resmi SociaBuzz Tribe.
 
-SUPPORTED DEVICES
-- Windows 10/11 (x64 and ARM64)
-- macOS 13+ (Intel and Apple Silicon)
-- Linux (x64 and ARM64 - AppImage, .deb, .rpm)
+FITUR UTAMA
+- Pemutaran Video & Shorts native tanpa iklan dengan kualitas hingga 4K.
+- Pengalaman YouTube Music lengkap: Musik, Lagu, Album, Artis, Lirik Sinkron, dan Equalizer.
+- Mesin Rekomendasi Lokal On-Device (FlowNeuro) tanpa pengiriman data ke server luar.
+- Fitur Simpan & Download Video/Audio untuk diputar offline.
+- Integrasi otomatis SponsorBlock, DeArrow, dan Return YouTube Dislike.
+- Manajemen Subskripsi, Playlist, dan Riwayat Tontonan lokal.
 
-NOTES
-- First public build. No account is ever required and nothing is tracked.
-- Download the installer for your operating system and architecture below.
+PERANGKAT YANG DIDUKUNG
+- Windows 10 / 11 (x64 & ARM64)
+- macOS 13+ (Intel & Apple Silicon M1/M2/M3/M4)
+- Linux (x64 & ARM64 - AppImage, .deb, .rpm)
+
+CATATAN
+- Aplikasi ini 100% gratis, bebas iklan, dan tidak memerlukan login akun Google.
+- Pengembang resmi: Pangeran Pramuka Dev (2026).
