@@ -12,7 +12,7 @@ export interface AppMetadata {
 const FALLBACK_METADATA: AppMetadata = {
   name: "KingTube",
   version: "0.1.0",
-  identifier: "io.github.aedev.kingtube.desktop",
+  identifier: "io.github.pangeranpramukadev.kingtube.desktop",
   tauriVersion: "unknown",
   bundleType: "browser",
   source: "fallback",

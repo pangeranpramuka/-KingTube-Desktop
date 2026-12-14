@@ -82,14 +82,16 @@ export function buildThemeFileTheme(
   const ignoredTokens: string[] = [];
   const resolved: Partial<ThemeColors> = {};
   for (const [key, name] of Object.entries(THEME_FILE_TOKENS) as [keyof ThemeColors, string][]) {
-    const raw = readToken(name).trim();
+    const kingtubeName = name.replace("--flow-", "--kingtube-");
+    const raw = (readToken(kingtubeName) || readToken(name)).trim();
     if (!raw) continue;
     const color = resolveColor(raw);
     if (color) resolved[key] = color;
-    else ignoredTokens.push(name);
+    else ignoredTokens.push(kingtubeName);
   }
 
-  const scheme = themeFileScheme(readToken(SCHEME_TOKEN), resolved.background ?? null);
+  const declaredScheme = (readToken("--kingtube-scheme") || readToken(SCHEME_TOKEN)).trim();
+  const scheme = themeFileScheme(declaredScheme, resolved.background ?? null);
   const other: ThemeFileScheme = scheme === "light" ? "dark" : "light";
   const fileSeed: ThemeSeed = { ...seedOf(DEFAULT_THEME.variants[scheme]) };
   for (const key of SEED_KEYS) {
