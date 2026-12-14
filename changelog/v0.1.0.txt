@@ -3,30 +3,62 @@ VERSION: 0.1.0
 DATE: 2026-12-14
 STATUS: OFFICIAL RELEASE
 
-ABOUT
-KingTube Desktop adalah aplikasi klien YouTube dan YouTube Music mandiri, bebas iklan, tanpa pelacak, dan mengutamakan privasi. Dibuat dan dikembangkan oleh Pangeran Pramuka Dev.
+--------------------------------------------------
+[INDONESIA VERSION / VERSI INDONESIA]
+--------------------------------------------------
+
+TENTANG
+KingTube Desktop adalah aplikasi klien YouTube dan YouTube Music mandiri, bebas iklan, tanpa pelacak, dan mengutamakan privasi. Dibuat dan dikembangkan secara independen oleh Pangeran Pramuka Dev.
 
 PEMBAHARUAN TERBARU (14 DESEMBER 2026)
 - Integrasi Banner Promosi Resmi Google Play Store Pangeran Pramuka Dev.
 - Tombol "Putar Semua" (Play All) di seluruh halaman Channel dan koleksi YouTube Music.
 - Logo Vektor Mahkota Emas & Huruf K KingTube resmi di seluruh sudut aplikasi.
 - Redesign Tampilan UI baru yang modern, cepat, bersih, dan elegan.
-- Dukungan installer Windows .exe rilis resmi.
-- Dukungan halaman donasi resmi SociaBuzz Tribe.
+- Dukungan installer Windows (.exe) rilis resmi.
+- Dukungan halaman dukungan resmi SociaBuzz Tribe.
 
 FITUR UTAMA
 - Pemutaran Video & Shorts native tanpa iklan dengan kualitas hingga 4K.
 - Pengalaman YouTube Music lengkap: Musik, Lagu, Album, Artis, Lirik Sinkron, dan Equalizer.
-- Mesin Rekomendasi Lokal On-Device (FlowNeuro) tanpa pengiriman data ke server luar.
+- Mesin Rekomendasi Lokal On-Device tanpa pengiriman data ke server luar.
 - Fitur Simpan & Download Video/Audio untuk diputar offline.
 - Integrasi otomatis SponsorBlock, DeArrow, dan Return YouTube Dislike.
 - Manajemen Subskripsi, Playlist, dan Riwayat Tontonan lokal.
 
-PERANGKAT YANG DIDUKUNG
-- Windows 10 / 11 (x64 & ARM64)
-- macOS 13+ (Intel & Apple Silicon M1/M2/M3/M4)
-- Linux (x64 & ARM64 - AppImage, .deb, .rpm)
+PERANGKAT YANG DIDUKUNG (SEMENTARA)
+- Windows 10 / 11 (x64 & ARM64) - Installer (.exe)
 
 CATATAN
 - Aplikasi ini 100% gratis, bebas iklan, dan tidak memerlukan login akun Google.
 - Pengembang resmi: Pangeran Pramuka Dev (2026).
+
+--------------------------------------------------
+[ENGLISH VERSION]
+--------------------------------------------------
+
+ABOUT
+KingTube Desktop is a privacy-first, ad-free standalone YouTube and YouTube Music client. Developed independently by Pangeran Pramuka Dev.
+
+WHAT'S NEW (DECEMBER 14, 2026)
+- Official Google Play Store Developer Promo Banner integration for Pangeran Pramuka Dev.
+- Added "Play All" (Putar Semua) buttons across Channel pages and YouTube Music collections.
+- Official KingTube Gold Crown & White 'K' vector logo branding throughout the app.
+- Modernized, sleek, clean, and elegant UI redesign.
+- Official release Windows installer (.exe) support.
+- Official SociaBuzz Tribe support link integration.
+
+KEY FEATURES
+- Native ad-free Video & Shorts playback supporting up to 4K resolution.
+- Complete YouTube Music experience: Music home, search, artists, albums, synchronized lyrics, repeat, shuffle, and equalizer.
+- On-device local recommendation engine preserving total privacy.
+- Offline Video and Audio download capability with built-in converter.
+- Built-in SponsorBlock, DeArrow, and Return YouTube Dislike integrations.
+- Local Subscriptions, Playlists, Watch Later, Likes, and History management.
+
+SUPPORTED PLATFORMS (FOR NOW)
+- Windows 10 / 11 (x64 & ARM64) - NSIS Installer (.exe)
+
+NOTES
+- 100% free, privacy-respecting, no ads, no telemetry, no Google account required.
+- Official Developer: Pangeran Pramuka Dev (2026).
