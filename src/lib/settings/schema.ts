@@ -908,7 +908,7 @@ export const SETTING_DEFINITIONS = [
   bool(SETTINGS.BREAK_REMINDER, "content", false, "wired"),
   str(SETTINGS.BREAK_FREQUENCY, "content", "30", "wired", ["5", "10", "15", "20", "30", "45", "60", "90", "120"]),
   bool(SETTINGS.SHOW_REGION_PICKER_IN_EXPLORE, "content", true, "wired"),
-  str(SETTINGS.TRENDING_REGION, "content", "US", "wired"),
+  str(SETTINGS.TRENDING_REGION, "content", "ID", "wired"),
   str(SETTINGS.APP_LANGUAGE, "content", "", "wired"),
   str(SETTINGS.CONTENT_LANGUAGE, "content", "", "wired"),
   bool(SETTINGS.ORIGINAL_TITLES, "content", false, "wired"),

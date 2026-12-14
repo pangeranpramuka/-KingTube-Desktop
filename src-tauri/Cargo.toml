@@ -173,7 +173,7 @@ libc = "0.2"
 # Keep production binaries compact without sacrificing the normal release optimizer.
 panic = "abort"
 codegen-units = 16
-lto = "thin"
+lto = false
 strip = "symbols"
 
 # CI nightlies and PR builds: thin LTO keeps most of the speed of the release

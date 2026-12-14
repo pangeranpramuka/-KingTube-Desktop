@@ -28,6 +28,18 @@ export async function initAppLanguage(): Promise<void> {
   } catch {
     tag = null;
   }
+
+  // Auto-detect system language on first launch, defaulting to Indonesian if system is Indonesian/default
+  if (!tag) {
+    const sysLang = typeof navigator !== 'undefined' ? (navigator.language || (navigator.languages && navigator.languages[0]) || '') : '';
+    const langCode = sysLang.split(/[-_]/)[0]?.toLowerCase();
+    if (langCode && APP_LANGUAGES.includes(langCode)) {
+      tag = langCode;
+    } else {
+      tag = 'id';
+    }
+  }
+
   const load = tag ? localeLoaders[`./locales/${tag}.json`] : undefined;
   if (!tag || !load) return;
   try {

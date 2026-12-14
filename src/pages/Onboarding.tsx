@@ -6,6 +6,7 @@ import { AlertsStep } from "../components/onboarding/AlertsStep";
 import { ArtistsStep } from "../components/onboarding/ArtistsStep";
 import ChannelsStep from "../components/onboarding/ChannelsStep";
 import ImportStep from "../components/onboarding/ImportStep";
+import { LanguageStep } from "../components/onboarding/LanguageStep";
 import { ReadyStep } from "../components/onboarding/ReadyStep";
 import { onboardingProgress, onboardingSteps } from "../lib/onboardingSteps";
 import { getString } from "../lib/i18n/index";
@@ -18,7 +19,7 @@ export const Onboarding: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const subscriptionsCount = useSubscriptionStore((state) => state.subscriptions.length);
   const steps = useMemo(() => onboardingSteps(subscriptionsCount > 0), [subscriptionsCount]);
-  const step = steps[currentStep] ?? "channels";
+  const step = steps[currentStep] ?? "language";
   const lastStep = steps.length - 1;
   const importIndex = steps.indexOf("import");
   const profiles = useProfilesStore((state) => state.view);
@@ -93,6 +94,10 @@ export const Onboarding: React.FC = () => {
       {/* Scrollable Content Area */}
       <div className="flex-1 overflow-y-auto w-full pt-32 pb-16">
         <div className="max-w-5xl mx-auto px-8 lg:px-12 w-full">
+
+          {step === "language" && (
+            <LanguageStep />
+          )}
 
           {step === "channels" && (
             <ChannelsStep />
