@@ -1,0 +1,4 @@
+[flow-desktop]
+title=KingTube Desktop
+description=Sync between KingTube Desktop and Flow for Android on the local network
+ports=47900:47901/tcp|5353/udp

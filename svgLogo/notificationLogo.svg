@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Dark Background Plate -->
+  <rect width="512" height="512" fill="#141414" rx="64" />
+
+  <!-- Crown (Mahkota Emas) -->
+  <g id="Crown" transform="translate(20, 20) scale(0.9)">
+    <path d="M124 176 C165 156 245 156 288 176 L320 108 L260 148 L212 92 L164 148 L104 108 Z" fill="#FFC800" />
+    <path d="M124 176 Q 206 150 288 176 L316 112 Q 256 148 212 96 Q 168 148 108 112 Z" fill="#FFE033" />
+    <circle cx="104" cy="100" r="16" fill="#FFC800" />
+    <circle cx="212" cy="76" r="18" fill="#FFC800" />
+    <circle cx="320" cy="100" r="16" fill="#FFC800" />
+  </g>
+
+  <!-- Letter 'K' (White Slanted K) -->
+  <g id="LetterK" transform="translate(20, 20) scale(0.9)">
+    <polygon points="128,180 196,174 132,424 64,424" fill="#FFFFFF" />
+    <polygon points="174,258 356,176 250,296" fill="#FFFFFF" />
+    <polygon points="162,324 204,264 348,424 246,424" fill="#FFFFFF" />
+  </g>
+
+  <!-- Notification Badge Red Dot with White Play Symbol -->
+  <circle cx="390" cy="130" r="54" fill="#E50000" stroke="#141414" stroke-width="10" />
+  <path d="M378 108 L412 130 L378 152 Z" fill="#FFFFFF" />
+</svg>

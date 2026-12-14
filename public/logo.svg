@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Red Background -->
+  <rect width="512" height="512" fill="#E50000" rx="64" />
+
+  <!-- Crown (Mahkota Emas) -->
+  <g id="Crown">
+    <path d="M124 176 C165 156 245 156 288 176 L320 108 L260 148 L212 92 L164 148 L104 108 Z" fill="#FFC800" />
+    <path d="M124 176 Q 206 150 288 176 L316 112 Q 256 148 212 96 Q 168 148 108 112 Z" fill="#FFE033" />
+    <!-- Crown Balls -->
+    <circle cx="104" cy="100" r="16" fill="#FFC800" />
+    <circle cx="212" cy="76" r="18" fill="#FFC800" />
+    <circle cx="320" cy="100" r="16" fill="#FFC800" />
+  </g>
+
+  <!-- Letter 'K' (White Slanted K) -->
+  <g id="LetterK">
+    <!-- Main Left Stem -->
+    <polygon points="128,180 196,174 132,424 64,424" fill="#FFFFFF" />
+    <!-- Top Right Arm -->
+    <polygon points="174,258 356,176 250,296" fill="#FFFFFF" />
+    <!-- Bottom Right Leg -->
+    <polygon points="204,264 348,424 246,424 162,324" fill="#FFFFFF" />
+  </g>
+
+  <!-- Play Button (Segitiga Emas) -->
+  <g id="PlayButton" transform="translate(350, 216)">
+    <path d="M16 10 C26 4 38 4 48 10 L108 48 C118 54 118 68 108 74 L48 112 C38 118 26 118 16 112 C6 106 0 94 0 82 L0 40 C0 28 6 16 16 10 Z" fill="#FFC800" />
+  </g>
+</svg>
