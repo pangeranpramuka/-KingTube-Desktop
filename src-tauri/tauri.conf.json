@@ -47,7 +47,7 @@
   },
   "bundle": {
     "active": true,
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "targets": ["nsis"],
     "category": "Entertainment",
     "shortDescription": "The privacy-first KingTube Desktop client.",
