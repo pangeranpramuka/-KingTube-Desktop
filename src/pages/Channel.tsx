@@ -1,52 +1,79 @@
-import React, { useCallback, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Loader2, Play, X } from "lucide-react";
-import { Button } from "../components/ui/Button";
-import { ChannelAboutDialog } from "../components/channel/ChannelAboutDialog";
-import { ChannelFilters } from "../components/channel/ChannelFilters";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Loader2, X } from "lucide-react";
 import { ChannelHero } from "../components/channel/ChannelHero";
-import { ChannelHome } from "../components/channel/ChannelHome";
-import { ChannelPageSkeleton, TabSkeleton } from "../components/channel/ChannelPageSkeleton";
-import { ChannelPlaylistsGrid } from "../components/channel/ChannelPlaylistsGrid";
-import { ChannelPostsFeed } from "../components/channel/ChannelPostsFeed";
-import { ChannelShortsGrid } from "../components/channel/ChannelShortsGrid";
 import { ChannelTabs } from "../components/channel/ChannelTabs";
+import { ChannelFilters } from "../components/channel/ChannelFilters";
+import { ChannelHome } from "../components/channel/ChannelHome";
+import { ChannelAboutDialog } from "../components/channel/ChannelAboutDialog";
+import { ChannelShortsGrid, ChannelPlaylistsGrid, ChannelPostsFeed } from "../components/channel/ChannelGrids";
 import { AiChannelNotice } from "../components/channel/AiChannelNotice";
-import { VideoGrid } from "../components/video/VideoGrid";
 import {
-  itemsOfLayout,
-  layoutForKind,
-  tabForSection,
-  visibleTabs,
-  type ChannelLayout,
-} from "../lib/channelLayout";
+  ChannelPageSkeleton,
+  PlaylistsGridSkeleton,
+  PostsFeedSkeleton,
+  ShortsGridSkeleton,
+} from "../components/channel/ChannelSkeletons";
+import { Button } from "../components/ui/Button";
+import { VideoGrid } from "../components/video/VideoGrid";
 import { getString } from "../lib/i18n/index";
-import { useChannelFeed, useChannelPage } from "../lib/useChannelPage";
-import { useInfiniteSentinel } from "../lib/useInfiniteSentinel";
-import { useWatchedVideoIds } from "../lib/useWatchedFilter";
+import { itemsOfLayout, layoutForKind, tabForSection, visibleTabs, type ChannelLayout } from "../lib/channelPage";
+import { useChannelFeed, type ChannelFeedRequest } from "../lib/useChannelFeed";
+import { useChannelPage } from "../lib/useChannelPage";
+import { useChannelWatched } from "../lib/useChannelWatched";
+import { useInfiniteScroll } from "../lib/useInfiniteScroll";
+import { usePublishTitle } from "../lib/usePublishTitle";
 import { usePlayerStore } from "../store/usePlayerStore";
-import type { ChannelFilterOption } from "../types/channel";
+import { channelTabsFor, useChannelShortsTabKept, useShortsEnabled } from "../lib/useShortsContent";
 import type {
+  ChannelFilterOption,
   ChannelItem,
+  ChannelSection,
+  ChannelTab,
   PlaylistSummary,
   PostSummary,
   ShortVideoSummary,
   VideoItemSummary,
   VideoSummary,
 } from "../types/video";
+import { useBackOnline } from "../lib/useBackOnline";
+
+interface ChannelProps {
+  onPlay: (video: VideoSummary) => void;
+  onAddToQueue: (video: VideoSummary) => void;
+}
+
+/** The tab a view belongs to, and what to load for it; Home's `request` is null. */
+interface ChannelView {
+  kind: string;
+  request: ChannelFeedRequest | null;
+}
+
+const HOME: ChannelView = { kind: "home", request: null };
+
+function TabSkeleton({ layout, onPlay }: { layout: ChannelLayout; onPlay: (video: VideoSummary) => void }) {
+  switch (layout) {
+    case "shorts":
+      return <ShortsGridSkeleton />;
+    case "playlists":
+      return <PlaylistsGridSkeleton />;
+    case "posts":
+      return <PostsFeedSkeleton />;
+    default:
+      return <VideoGrid loading={true} skeletonCount={8} onPlay={onPlay} />;
+  }
+}
 
 function TabItems({
   layout,
   items,
   onPlay,
   onAddToQueue,
-  setQueue,
 }: {
   layout: ChannelLayout;
   items: ChannelItem[];
   onPlay: (video: VideoSummary) => void;
   onAddToQueue: (video: VideoSummary) => void;
-  setQueue: (videos: VideoSummary[], index: number) => void;
 }) {
   switch (layout) {
     case "shorts":
@@ -55,37 +82,15 @@ function TabItems({
       return <ChannelPlaylistsGrid playlists={itemsOfLayout<PlaylistSummary>(items, "playlists")} />;
     case "posts":
       return <ChannelPostsFeed posts={itemsOfLayout<PostSummary>(items, "posts")} />;
-    default: {
-      const videos = itemsOfLayout<VideoItemSummary>(items, "videos");
+    default:
       return (
-        <div className="space-y-4">
-          {videos.length > 0 && (
-            <div className="flex items-center justify-between pb-3 border-b border-outline-soft/30">
-              <span className="text-xs font-bold text-chrome-neutral-400 uppercase tracking-wider">
-                {videos.length} Video
-              </span>
-              <Button
-                variant="primary"
-                onClick={() => {
-                  setQueue(videos, 0);
-                  onPlay(videos[0]!);
-                }}
-                className="flex items-center gap-2 cursor-pointer shadow-md"
-              >
-                <Play size={16} className="fill-current" />
-                <span>{getString("music_play_all")}</span>
-              </Button>
-            </div>
-          )}
-          <VideoGrid
-            videos={videos}
-            onPlay={onPlay}
-            onAddToQueue={onAddToQueue}
-            hideChannelAvatar={true}
-          />
-        </div>
+        <VideoGrid
+          videos={itemsOfLayout<VideoItemSummary>(items, "videos")}
+          onPlay={onPlay}
+          onAddToQueue={onAddToQueue}
+          hideChannelAvatar={true}
+        />
       );
-    }
   }
 }
 
@@ -95,57 +100,63 @@ const EmptyState: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </div>
 );
 
-interface ChannelProps {
-  onPlay?: (video: VideoSummary) => void;
-  onAddToQueue?: (video: VideoSummary) => void;
-}
-
-export const Channel: React.FC<ChannelProps> = () => {
-  const { id = "" } = useParams();
-  const [searchParams] = useSearchParams();
-  const rawTab = searchParams.get("tab");
-  const tabKind = rawTab ? (rawTab as string) : undefined;
+export const Channel: React.FC<ChannelProps> = ({ onPlay, onAddToQueue }) => {
+  const { channelId } = useParams<{ channelId: string }>();
   const navigate = useNavigate();
+  const { page, loading, failed, retry } = useChannelPage(channelId);
+  useBackOnline(retry, failed);
+  const details = page?.details ?? null;
+  usePublishTitle(details?.name);
 
-  const [aboutOpen, setAboutOpen] = useState(false);
+  const [view, setView] = useState<ChannelView>(HOME);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
+  const [aboutOpen, setAboutOpen] = useState(false);
 
-  const { details, page, loading, failed, retry } = useChannelPage(id);
-  const tabs = visibleTabs(page?.tabs ?? []);
-  const defaultKind = tabs[0]?.kind ?? "home";
-  const requestedKind = activeSearch ? null : (tabKind ?? defaultKind);
+  useEffect(() => {
+    setView(HOME);
+    setSearchQuery("");
+    setActiveSearch("");
+    setAboutOpen(false);
+  }, [channelId]);
 
-  const { view, feed, setView } = useChannelFeed(id, tabs, requestedKind, activeSearch);
-  const layout = layoutForKind(view.kind);
-  const isHome = view.kind === "home" && !activeSearch;
+  const shortsEnabled = useShortsEnabled();
+  const keepShortsTab = useChannelShortsTabKept();
+  const tabs = useMemo(
+    () => channelTabsFor(visibleTabs(details?.tabs ?? []), shortsEnabled, keepShortsTab),
+    [details, shortsEnabled, keepShortsTab],
+  );
+  const request: ChannelFeedRequest | null = activeSearch
+    ? { key: `q:${activeSearch}`, query: activeSearch }
+    : view.request;
+  const feed = useChannelFeed(channelId, request, page?.home ?? null);
+  useBackOnline(feed.retry, feed.failed);
+  const isHome = !activeSearch && view.kind === "home";
+  const layout = activeSearch ? "videos" : layoutForKind(view.kind);
+  const watched = useChannelWatched(channelId, isHome && !!details);
+  const sentinelRef = useInfiniteScroll({
+    hasNextPage: !isHome && !!feed.feed?.nextPageToken,
+    isLoading: feed.loading || feed.loadingMore,
+    onLoadMore: feed.loadMore,
+  });
 
-  const sentinelRef = useInfiniteSentinel(feed.hasMore && !feed.loadingMore, feed.loadMore);
-  const watched = useWatchedVideoIds(isHome);
+  const openTab = useCallback((tab: ChannelTab) => {
+    setSearchQuery("");
+    setActiveSearch("");
+    setView(
+      tab.kind === "home" || !tab.params
+        ? HOME
+        : { kind: tab.kind, request: { key: `p:${tab.params}`, params: tab.params } },
+    );
+  }, []);
 
-  const onPlay = (video: VideoSummary) => {
-    navigate(`/watch/${video.id}`);
-  };
-
-  const onAddToQueue = (video: VideoSummary) => {
-    usePlayerStore.getState().addToQueue(video);
-  };
-
-  const openTab = useCallback(
-    (kind: string) => {
-      setActiveSearch("");
-      setSearchQuery("");
-      const params = new URLSearchParams(searchParams);
-      if (kind === defaultKind) params.delete("tab");
-      else params.set("tab", kind);
-      navigate({ search: params.toString() ? `?${params.toString()}` : "" }, { replace: true });
-      setView({ kind, request: { key: `t:${kind}` } });
-    },
-    [defaultKind, navigate, searchParams, setView],
+  const canSeeAll = useCallback(
+    (section: ChannelSection) => !!section.more?.playlistId || !!tabForSection(section, tabs),
+    [tabs],
   );
 
   const openSeeAll = useCallback(
-    (section: { more?: { playlistId?: string; params?: string } }) => {
+    (section: ChannelSection) => {
       const playlistId = section.more?.playlistId;
       if (playlistId) {
         navigate(`/playlist/${playlistId}`);
@@ -268,7 +279,7 @@ export const Channel: React.FC<ChannelProps> = () => {
             {activeSearch ? getString("channel_search_empty", activeSearch) : getString("channel_tab_empty")}
           </EmptyState>
         ) : (
-          <TabItems layout={layout} items={items} onPlay={onPlay} onAddToQueue={onAddToQueue} setQueue={setQueue} />
+          <TabItems layout={layout} items={items} onPlay={onPlay} onAddToQueue={onAddToQueue} />
         )}
 
         <div ref={sentinelRef} aria-hidden="true" />
