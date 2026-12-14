@@ -39,6 +39,11 @@ const THEME_LABELS: Record<string, StringKey> = {
   nonprofits: "home_theme_nonprofits",
 };
 
+/** Official YouTube main categories that have rich, verified video feeds */
+const OFFICIAL_YOUTUBE_THEMES = new Set([
+  "music", "gaming", "sports", "education", "news", "comedy", "film"
+]);
+
 /** A chip's name: a theme reads as its category ("Gaming"), any other as its strongest topic. */
 export function interestChipLabel(chip: InterestChip): string {
   const theme = chip.category ? THEME_LABELS[chip.category] : undefined;
@@ -66,9 +71,15 @@ export type ChipFeedState =
 export function visibleChipKeys(chips: HomeChips, selected: string): string[] {
   const empty = new Set(chips.empty);
   const offered = (key: string, available = true) => key === selected || (available && !empty.has(key));
+
+  // Filter interest chips to match official YouTube categories and exclude empty chips
+  const validInterests = chips.interests.filter(
+    (chip) => !chip.category || OFFICIAL_YOUTUBE_THEMES.has(chip.category)
+  );
+
   return [
     ALL_CHIP,
-    ...chips.interests.map(interestChipKey).filter((key) => offered(key)),
+    ...validInterests.map(interestChipKey).filter((key) => offered(key)),
     ...[NEW_TO_YOU_CHIP, RECENT_CHIP].filter((key) => offered(key)),
     ...(offered(MIXES_CHIP, chips.hasMixes) ? [MIXES_CHIP] : []),
     ...(offered(LIVE_CHIP) ? [LIVE_CHIP] : []),

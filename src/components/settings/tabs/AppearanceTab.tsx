@@ -226,7 +226,7 @@ export function AppearanceTab() {
         </SettingsGroup>
       </div>
 
-      <AppIconSection />
+      {/* AppIconSection removed for clean unified KingTube branding */}
 
       {IS_LINUX_RUNTIME && <GraphicsCompatibilitySection />}
 

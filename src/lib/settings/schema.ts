@@ -927,10 +927,10 @@ export const SETTING_DEFINITIONS = [
   bool(SETTINGS.AUTO_DELETE_SEARCH_HISTORY, "content", false, "wired"),
   num(SETTINGS.SEARCH_HISTORY_RETENTION_DAYS, "content", 90, "wired", 1, 3650),
 
-  str(SETTINGS.DEFAULT_QUALITY_WIFI, "quality", "1080p", "wired", QUALITY_VALUES),
+  str(SETTINGS.DEFAULT_QUALITY_WIFI, "quality", "Auto", "wired", QUALITY_VALUES),
   str(SETTINGS.DEFAULT_VIDEO_CODEC, "quality", "H.264", "wired", ["Auto", "H.264", "VP9", "AV1"]),
   bool(SETTINGS.FAST_QUALITY_SWITCH_ENABLED, "quality", false, "wired"),
-  str(SETTINGS.SHORTS_QUALITY_WIFI, "quality", "720p", "wired", QUALITY_VALUES),
+  str(SETTINGS.SHORTS_QUALITY_WIFI, "quality", "Auto", "wired", QUALITY_VALUES),
   str(SETTINGS.MUSIC_AUDIO_QUALITY, "quality", "Auto", "wired", ["Auto", "High", "Medium", "Low"]),
   str(SETTINGS.MUSIC_QUEUE_SWIPE_LEFT, "player", "PLAY_NEXT", "wired", ["PLAY_NEXT", "MOVE_TO_END", "REMOVE"]),
   str(SETTINGS.MUSIC_QUEUE_SWIPE_RIGHT, "player", "REMOVE", "wired", ["PLAY_NEXT", "MOVE_TO_END", "REMOVE"]),

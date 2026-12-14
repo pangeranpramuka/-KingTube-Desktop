@@ -26,10 +26,10 @@ const CODECS: Array<{ value: string; family: VideoCodecFamily }> = [
 ];
 
 export function QualityTab() {
-  const [qualityWifi, setQualityWifi] = usePreference(SETTINGS.DEFAULT_QUALITY_WIFI, '1080p');
+  const [qualityWifi, setQualityWifi] = usePreference(SETTINGS.DEFAULT_QUALITY_WIFI, 'Auto');
   const [codec, setCodec] = usePreference(SETTINGS.DEFAULT_VIDEO_CODEC, 'H.264');
   const [fastSwitch, setFastSwitch] = useBoolPref(SETTINGS.FAST_QUALITY_SWITCH_ENABLED);
-  const [shortsQuality, setShortsQuality] = usePreference(SETTINGS.SHORTS_QUALITY_WIFI, '720p');
+  const [shortsQuality, setShortsQuality] = usePreference(SETTINGS.SHORTS_QUALITY_WIFI, 'Auto');
   const [audioLang, setAudioLang] = usePreference(SETTINGS.PREFERRED_AUDIO_LANGUAGE, 'original');
   const decodeFailures = useCodecHealthStore((state) => state.failures);
   const clearCodecFailures = useCodecHealthStore((state) => state.clearFailures);
