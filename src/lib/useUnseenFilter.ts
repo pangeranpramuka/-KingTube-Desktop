@@ -47,11 +47,12 @@ export function useUnseenFilter(pageKey: string, ids: string[], enabled: boolean
   const isShown = useCallback(
     (id: string) => {
       if (!enabled) return true;
-      if (answers.key !== pageKey) return false;
-      return answers.asked.has(id) && !answers.seen.has(id);
+      if (answers.key !== pageKey) return true;
+      if (!answers.asked.has(id)) return true;
+      return !answers.seen.has(id);
     },
     [answers, enabled, pageKey],
   );
-  const waiting = enabled && ids.length > 0 && (answers.key !== pageKey || answers.asked.size === 0);
+  const waiting = enabled && ids.length > 0 && answers.key === pageKey && answers.asked.size === 0;
   return useMemo(() => ({ isShown, waiting }), [isShown, waiting]);
 }
