@@ -2886,7 +2886,7 @@
   "settings_button_volume_desc": "Show the volume button and slider on the player",
   "settings_cache_artwork": "الغلاف الفني",
   "settings_cache_artwork_desc": "Thumbnails and covers the app's web view keeps",
-  "settings_cache_clear_failed": "Couldn't clear this cache",
+  "settings_cache_clear_failed": "تعذر مسح ذاكرة التخزين المؤقت هذه",
   "settings_cache_clear_pending": "Clears the next time KingTube starts",
   "settings_cache_limit_failed": "Couldn't change this limit",
   "settings_cache_limit_on_restart": "The limit applies the next time KingTube starts",
