@@ -6,7 +6,7 @@ echo =======================================================
 echo.
 cd /d "%~dp0"
 echo Running pnpm tauri build...
-call
+call pnpm tauri build
 echo.
 echo =======================================================
 echo Build complete! Your installer .exe is located at:
