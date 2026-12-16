@@ -8,13 +8,6 @@ import { probeMediaElementRouting } from "./webAudioProbe";
 // One context for every video player in this window; each player keeps its own chain.
 let sharedContext: AudioContext | null = null;
 let routingWorks: Promise<boolean | null> | null = null;
-// WebAudio failed or delivered silence in this window: video plays from its elements alone.
-// WebKitGTK starts there. It taps a routed element with a sink that does not follow the clock
-// (AudioSourceProviderGStreamer: `"sync", FALSE`), about a second ahead of the sound. Measured on
-// 2.52.6: the element's clock reads that second ahead, so the separate audio is kept out of step
-// with the picture; the second plays on after a pause; and a routed element is never released, so
-// each one a player drops leaves its decoder, threads and open files behind until the web process
-// runs out of them.
 let unavailable = IS_LINUX_RUNTIME;
 const routedElements = new Set<HTMLMediaElement>();
 
@@ -41,9 +34,8 @@ function checkRouting(ctx: AudioContext): Promise<boolean | null> {
 
 /**
  * The equalizer for one video player: its <video> element and the separate <audio> element
- * adaptive playback uses. Elements are routed through WebAudio only once the equalizer changes
- * the sound or the volume goes above 100%, and each gets its source node exactly once in its life,
- * as WebAudio requires.
+ * adaptive playback uses. Elements are routed through WebAudio whenever the equalizer is engaged
+ * or volume boost is used.
  */
 export class MediaEqEngine {
   private chain: EqChain | null = null;
@@ -71,8 +63,6 @@ export class MediaEqEngine {
     for (const el of next) {
       if (this.watched.has(el)) continue;
       this.watched.add(el);
-      // A routed element needs its context running; one not routed yet gets another chance,
-      // since the self-test needs a context the webview lets run.
       el.addEventListener("play", () => {
         if (routedElements.has(el) && sharedContext) void resumeWithin(sharedContext);
         else if (this.engaged) void this.route();
@@ -127,8 +117,13 @@ export class MediaEqEngine {
 
   private connect(ctx: AudioContext, chain: EqChain, el: HTMLMediaElement): void {
     if (this.sources.has(el) && routedElements.has(el)) return;
-    // Without CORS from the start the samples reach WebAudio as silence.
-    if (el.crossOrigin !== "anonymous") return;
+    if (el.crossOrigin !== "anonymous") {
+      try {
+        el.crossOrigin = "anonymous";
+      } catch {
+        // ignore
+      }
+    }
     let source = this.sources.get(el);
     if (!source) {
       source = ctx.createMediaElementSource(el);
