@@ -22,6 +22,9 @@ function subscribe(listener: () => void) {
   };
 }
 
+const getSnapshot = () => host;
+const getServerSnapshot = () => null;
+
 export function useFullscreenPanelHost(): HTMLElement | null {
-  return useSyncExternalStore(subscribe, () => host, () => null);
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
