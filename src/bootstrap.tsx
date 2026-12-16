@@ -24,15 +24,13 @@ const isPopoutPlayerWindow = (() => {
 })();
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <ErrorBoundary>
-      {isPopoutPlayerWindow ? (
-        <PipWindowApp />
-      ) : (
-        <TabRouter>
-          <App />
-        </TabRouter>
-      )}
-    </ErrorBoundary>
-  </React.StrictMode>,
+  <ErrorBoundary>
+    {isPopoutPlayerWindow ? (
+      <PipWindowApp />
+    ) : (
+      <TabRouter>
+        <App />
+      </TabRouter>
+    )}
+  </ErrorBoundary>,
 );
