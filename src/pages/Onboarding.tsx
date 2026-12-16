@@ -6,6 +6,7 @@ import { AlertsStep } from "../components/onboarding/AlertsStep";
 import { ArtistsStep } from "../components/onboarding/ArtistsStep";
 import ChannelsStep from "../components/onboarding/ChannelsStep";
 import ImportStep from "../components/onboarding/ImportStep";
+import { InterestsStep } from "../components/onboarding/InterestsStep";
 import { LanguageStep } from "../components/onboarding/LanguageStep";
 import { ReadyStep } from "../components/onboarding/ReadyStep";
 import { onboardingProgress, onboardingSteps } from "../lib/onboardingSteps";
@@ -17,6 +18,7 @@ import { useSubscriptionStore } from "../store/useSubscriptionStore";
 export const Onboarding: React.FC = () => {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const subscriptionsCount = useSubscriptionStore((state) => state.subscriptions.length);
   const steps = useMemo(() => onboardingSteps(subscriptionsCount > 0), [subscriptionsCount]);
   const step = steps[currentStep] ?? "language";
@@ -33,6 +35,12 @@ export const Onboarding: React.FC = () => {
     void loadProfiles();
   }, [loadProfiles]);
 
+  const handleTopicToggle = (topic: string) => {
+    setSelectedTopics((prev) =>
+      prev.includes(topic) ? prev.filter((t) => t !== topic) : [...prev, topic],
+    );
+  };
+
   const canAdvance = true;
 
   const handleNext = async () => {
@@ -40,7 +48,7 @@ export const Onboarding: React.FC = () => {
       setCurrentStep(currentStep + 1);
     } else {
       try {
-        const topics = ["Science", "Technology", "Music"];
+        const topics = selectedTopics.length > 0 ? selectedTopics : ["Music", "Gaming", "News"];
         await completeOnboarding(topics);
         navigate("/");
       } catch (e) {
@@ -58,7 +66,7 @@ export const Onboarding: React.FC = () => {
 
   const handleSkip = async () => {
     try {
-      const topics = ["Science", "Technology", "Music"];
+      const topics = selectedTopics.length > 0 ? selectedTopics : ["Music", "Gaming", "News"];
       await completeOnboarding(topics);
       navigate("/");
     } catch (e) {
@@ -99,6 +107,10 @@ export const Onboarding: React.FC = () => {
             <LanguageStep />
           )}
 
+          {step === "interests" && (
+            <InterestsStep selectedTopics={selectedTopics} onTopicToggle={handleTopicToggle} />
+          )}
+
           {step === "channels" && (
             <ChannelsStep />
           )}
@@ -111,7 +123,7 @@ export const Onboarding: React.FC = () => {
             <ImportStep />
           )}
 
-          {step === "ready" && <ReadyStep interestCount={0} />}
+          {step === "ready" && <ReadyStep interestCount={selectedTopics.length} />}
         </div>
       </div>
 
