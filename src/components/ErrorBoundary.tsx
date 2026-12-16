@@ -16,6 +16,7 @@ interface State {
  * Top-level boundary so an uncaught render error shows a recoverable state
  * instead of a blank window, and always leaves a trace (backend log + the
  * diagnostics ring buffer) rather than vanishing into the WebView console.
+ * Includes direct email error reporting to pangeranpramukadev@gmail.com
  */
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false, message: null };
@@ -42,6 +43,14 @@ export class ErrorBoundary extends Component<Props, State> {
     window.location.reload();
   };
 
+  private handleEmailReport = (): void => {
+    const subject = encodeURIComponent("KingTube Desktop - Laporan Kendala Error");
+    const body = encodeURIComponent(
+      `Pesan Error:\n${this.state.message || "Unknown Error"}\n\nPerangkat: Windows 10/11\nVersi: KingTube Desktop v0.1.0-beta4\nPengembang: Pangeran Pramuka Dev`
+    );
+    window.open(`mailto:pangeranpramukadev@gmail.com?subject=${subject}&body=${body}`, "_blank");
+  };
+
   render(): ReactNode {
     if (!this.state.hasError) {
       return this.props.children;
@@ -49,24 +58,33 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return (
       <div className="flex min-h-screen w-full items-center justify-center bg-background p-6">
-        <div className="w-full max-w-md rounded-2xl border border-outline-soft bg-surface-container p-8 text-center shadow-2xl">
+        <div className="w-full max-w-md rounded-2xl border border-outline-soft bg-surface-container p-8 text-center shadow-2xl space-y-4">
           <h1 className="text-xl font-bold text-chrome-neutral-100">
             {getString("error_boundary_title")}
           </h1>
-          <p className="mt-2 text-sm text-chrome-neutral-400">
+          <p className="text-sm text-chrome-neutral-400">
             {getString("error_boundary_subtitle")}
           </p>
           {this.state.message ? (
-            <p className="mt-4 break-words rounded-lg border border-chrome-neutral-800 bg-surface-container-high px-3 py-2 text-start text-xs font-mono text-chrome-neutral-400">
+            <p className="break-words rounded-lg border border-chrome-neutral-800 bg-surface-container-high px-3 py-2 text-start text-xs font-mono text-chrome-neutral-400">
               {this.state.message}
             </p>
           ) : null}
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Button variant="primary" onClick={this.handleReload}>
-              {getString("error_boundary_reload")}
-            </Button>
-            <Button variant="secondary" onClick={this.handleReset}>
-              Bersihkan Cache & Reload
+          <div className="flex flex-col gap-2.5 pt-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
+              <Button variant="primary" onClick={this.handleReload} className="w-full sm:w-auto">
+                {getString("error_boundary_reload")}
+              </Button>
+              <Button variant="secondary" onClick={this.handleReset} className="w-full sm:w-auto">
+                Bersihkan Cache & Reload
+              </Button>
+            </div>
+            <Button
+              variant="tonal"
+              onClick={this.handleEmailReport}
+              className="w-full text-xs text-amber-400 border border-amber-500/20 hover:bg-amber-500/10"
+            >
+              ✉️ Laporkan Error ke Email (pangeranpramukadev@gmail.com)
             </Button>
           </div>
         </div>
