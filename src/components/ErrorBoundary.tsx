@@ -10,18 +10,19 @@ interface Props {
 interface State {
   hasError: boolean;
   message: string | null;
+  copiedEmail: boolean;
 }
 
 /**
  * Top-level boundary so an uncaught render error shows a recoverable state
  * instead of a blank window. Includes direct email error reporting to
- * pangeranpramukadev@gmail.com via Tauri opener plugin.
+ * pangeranpramukadev@gmail.com via mailto protocol.
  */
 export class ErrorBoundary extends Component<Props, State> {
-  state: State = { hasError: false, message: null };
+  state: State = { hasError: false, message: null, copiedEmail: false };
 
   static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, message: error.message || null };
+    return { hasError: true, message: error.message || null, copiedEmail: false };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
@@ -43,18 +44,20 @@ export class ErrorBoundary extends Component<Props, State> {
     window.location.reload();
   };
 
-  private handleEmailReport = async (): Promise<void> => {
+  private handleEmailReport = (): void => {
+    const email = "pangeranpramukadev@gmail.com";
     const subject = encodeURIComponent("KingTube Desktop - Laporan Kendala Error");
     const body = encodeURIComponent(
       `Pesan Error:\n${this.state.message || "Unknown Error"}\n\nPerangkat: Windows 10/11\nVersi: KingTube Desktop v0.1.0-beta4\nPengembang: Pangeran Pramuka Dev`
     );
-    const mailUrl = `mailto:pangeranpramukadev@gmail.com?subject=${subject}&body=${body}`;
+    const mailUrl = `mailto:${email}?subject=${subject}&body=${body}`;
     try {
-      const { invoke } = await import("@tauri-apps/api/core");
-      await invoke("plugin:opener|open_url", { url: mailUrl });
+      void navigator.clipboard.writeText(email);
+      this.setState({ copiedEmail: true });
     } catch {
-      window.open(mailUrl, "_blank");
+      // ignore
     }
+    window.location.href = mailUrl;
   };
 
   render(): ReactNode {
@@ -85,13 +88,18 @@ export class ErrorBoundary extends Component<Props, State> {
                 Bersihkan Cache & Reload
               </Button>
             </div>
-            <Button
-              variant="tonal"
-              onClick={() => void this.handleEmailReport()}
-              className="w-full text-xs text-amber-400 border border-amber-500/20 hover:bg-amber-500/10 cursor-pointer"
+            <button
+              type="button"
+              onClick={this.handleEmailReport}
+              className="w-full rounded-full py-2.5 px-4 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-all cursor-pointer flex items-center justify-center gap-1.5"
             >
-              ✉️ Laporkan Error ke Email (pangeranpramukadev@gmail.com)
-            </Button>
+              <span>✉️</span>
+              <span>
+                {this.state.copiedEmail
+                  ? "Email Disalin! Membuka Email Client..."
+                  : "Laporkan Error ke Email (pangeranpramukadev@gmail.com)"}
+              </span>
+            </button>
           </div>
         </div>
       </div>
