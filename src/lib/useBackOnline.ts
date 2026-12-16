@@ -7,9 +7,7 @@ import { useEffect, useRef } from "react";
  */
 export function useBackOnline(onBack: () => void, enabled: boolean) {
   const latest = useRef(onBack);
-  useEffect(() => {
-    latest.current = onBack;
-  });
+  latest.current = onBack;
 
   useEffect(() => {
     if (!enabled) return;

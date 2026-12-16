@@ -141,7 +141,8 @@ export const Home: React.FC<HomeProps> = ({ onPlay, onAddToQueue }) => {
   // them. The backend keeps saved cards without an error when a fresh load can't reach
   // YouTube, so any reconnect offers the refresh, and a failed next page loads by itself.
   const homeShowsCards = homeFeedEnabled && !chipFeed && visibleVideos.length > 0;
-  useBackOnline(() => setBackOnline(true), homeShowsCards);
+  const markBackOnline = useCallback(() => setBackOnline(true), []);
+  useBackOnline(markBackOnline, homeShowsCards);
   useBackOnline(retryMore, homeShowsCards && snapshot.loadMoreFailed);
   const showBackOnline = backOnline && homeShowsCards;
   const feedIndex = useMemo(
