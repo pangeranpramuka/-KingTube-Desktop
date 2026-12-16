@@ -13,7 +13,9 @@ export function useAppLanguage(): [string, (tag: string) => void] {
     void setSettingValue(SETTINGS.APP_LANGUAGE, tag).finally(() => {
       if (tag) profileStorage.setItem(APP_LANGUAGE_STORAGE_KEY, tag, "device");
       else profileStorage.removeItem(APP_LANGUAGE_STORAGE_KEY, "device");
-      window.location.reload();
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
     });
   }, []);
   return [language, choose];

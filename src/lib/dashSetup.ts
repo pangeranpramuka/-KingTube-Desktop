@@ -47,9 +47,6 @@ export function createProxiedDashPlayer(dashUrl: string, streaming: NonNullable<
       lastMediaSettingsCachingInfo: { enabled: false },
       ...streaming,
       buffer: {
-        stableBufferTime: 12,
-        bufferTimeAtTopQuality: 20,
-        bufferTimeAtTopQualityLongForm: 30,
         fastSwitchEnabled: true,
         ...webkitGtkBufferSettings(),
         ...streaming.buffer,

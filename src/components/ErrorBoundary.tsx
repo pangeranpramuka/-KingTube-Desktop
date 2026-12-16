@@ -14,9 +14,8 @@ interface State {
 
 /**
  * Top-level boundary so an uncaught render error shows a recoverable state
- * instead of a blank window, and always leaves a trace (backend log + the
- * diagnostics ring buffer) rather than vanishing into the WebView console.
- * Includes direct email error reporting to pangeranpramukadev@gmail.com
+ * instead of a blank window. Includes direct email error reporting to
+ * pangeranpramukadev@gmail.com via Tauri opener plugin.
  */
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false, message: null };
@@ -37,18 +36,25 @@ export class ErrorBoundary extends Component<Props, State> {
   private handleReset = (): void => {
     try {
       sessionStorage.clear();
+      localStorage.clear();
     } catch {
       // ignore
     }
     window.location.reload();
   };
 
-  private handleEmailReport = (): void => {
+  private handleEmailReport = async (): Promise<void> => {
     const subject = encodeURIComponent("KingTube Desktop - Laporan Kendala Error");
     const body = encodeURIComponent(
       `Pesan Error:\n${this.state.message || "Unknown Error"}\n\nPerangkat: Windows 10/11\nVersi: KingTube Desktop v0.1.0-beta4\nPengembang: Pangeran Pramuka Dev`
     );
-    window.open(`mailto:pangeranpramukadev@gmail.com?subject=${subject}&body=${body}`, "_blank");
+    const mailUrl = `mailto:pangeranpramukadev@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const { invoke } = await import("@tauri-apps/api/core");
+      await invoke("plugin:opener|open_url", { url: mailUrl });
+    } catch {
+      window.open(mailUrl, "_blank");
+    }
   };
 
   render(): ReactNode {
@@ -81,8 +87,8 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
             <Button
               variant="tonal"
-              onClick={this.handleEmailReport}
-              className="w-full text-xs text-amber-400 border border-amber-500/20 hover:bg-amber-500/10"
+              onClick={() => void this.handleEmailReport()}
+              className="w-full text-xs text-amber-400 border border-amber-500/20 hover:bg-amber-500/10 cursor-pointer"
             >
               ✉️ Laporkan Error ke Email (pangeranpramukadev@gmail.com)
             </Button>

@@ -78,7 +78,7 @@ export function Topbar() {
         )}
         {showAppLogo && (
           <div className="cursor-pointer" onClick={() => navigate('/')}>
-            <Logo size={36} showText={true} />
+            <Logo size={40} showText={true} />
           </div>
         )}
         <div className="hidden ms-1 items-center sm:flex">
