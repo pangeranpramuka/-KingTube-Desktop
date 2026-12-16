@@ -3229,7 +3229,7 @@
   "linked_store_webdav": "WebDAV",
   "linked_store_lan": "This network",
   "linked_webdav_url": "Folder address",
-  "linked_webdav_url_placeholder": "https://cloud.example.com/remote.php/dav/files/me/flow-sync/",
+  "linked_webdav_url_placeholder": "https://cloud.example.com/remote.php/dav/files/me/kingtube-sync/",
   "linked_webdav_user": "User name",
   "linked_webdav_password": "Password",
   "linked_webdav_password_hint": "On Nextcloud, use an app password. Devices you add get this login when they pair, which needs them on the same network.",

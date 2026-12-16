@@ -3229,7 +3229,7 @@
   "linked_store_webdav": "WebDAV",
   "linked_store_lan": "Jaringan ini",
   "linked_webdav_url": "Alamat folder",
-  "linked_webdav_url_placeholder": "https://cloud.example.com/remote.php/dav/files/me/flow-sync/",
+  "linked_webdav_url_placeholder": "https://cloud.example.com/remote.php/dav/files/me/kingtube-sync/",
   "linked_webdav_user": "Nama pengguna",
   "linked_webdav_password": "Kata sandi",
   "linked_webdav_password_hint": "Di Nextcloud, gunakan kata sandi aplikasi. Perangkat yang Anda tambahkan mendapatkan login ini saat dipasangkan, yang memerlukan mereka di jaringan yang sama.",
