@@ -23,7 +23,7 @@ export function webkitGtkBufferSettings(isLinux: boolean = IS_LINUX_RUNTIME): Da
 
 /**
  * A dash.js player whose segment requests go through the same local proxy as its manifest,
- * for the lightweight players (Shorts, card previews). Call `initialize` on it to start.
+ * for the lightweight players (Shorts, card previews, Music). Call `initialize` on it to start.
  */
 export function createProxiedDashPlayer(dashUrl: string, streaming: NonNullable<DashSettings["streaming"]> = {}): dashjs.MediaPlayerClass {
   const player = dashjs.MediaPlayer().create();
@@ -46,7 +46,14 @@ export function createProxiedDashPlayer(dashUrl: string, streaming: NonNullable<
       lastBitrateCachingInfo: { enabled: false },
       lastMediaSettingsCachingInfo: { enabled: false },
       ...streaming,
-      buffer: { ...webkitGtkBufferSettings(), ...streaming.buffer },
+      buffer: {
+        stableBufferTime: 12,
+        bufferTimeAtTopQuality: 20,
+        bufferTimeAtTopQualityLongForm: 30,
+        fastSwitchEnabled: true,
+        ...webkitGtkBufferSettings(),
+        ...streaming.buffer,
+      },
     },
   });
   return player;
